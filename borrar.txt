@@ -1,0 +1,23 @@
+1️⃣ Abre una terminal en el proyecto
+2️⃣ Entra a Tinker
+docker compose exec app php artisan tinker
+
+3️⃣ Ejecuta este bloque (copiar y pegar):
+use App\Models\Matricula;
+
+// Código del estudiante
+$codigo = '0202314040'; // o 0202314058
+
+// Obtener todas las matrículas del estudiante
+$matriculas = Matricula::where('estudiante_id', $codigo)->get();
+
+// Eliminar cursos asociados y matrículas
+foreach ($matriculas as $matricula) {
+    $matricula->cursos()->detach();
+    $matricula->delete();
+}
+
+"Historial eliminado correctamente";
+
+4️⃣ Salir de Tinker
+exit

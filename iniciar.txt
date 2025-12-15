@@ -1,0 +1,80 @@
+GUÍA DE CIERRE E INICIO DEL PROYECTO
+Sistema de Matrícula Académica – UNS
+Laravel + Docker + SQLite
+
+====================================
+1. CÓMO CERRAR EL PROYECTO (FORMA CORRECTA)
+====================================
+
+1.1. Cerrar el servidor de Laravel (si está activo)
+Si el proyecto está corriendo con Docker, presionar:
+
+    Ctrl + C
+
+(en la terminal donde se ejecutó)
+
+------------------------------------
+
+1.2. Detener los contenedores Docker
+Ubicarse en la carpeta raíz del proyecto (donde está docker-compose.yml)
+y ejecutar:
+
+    docker compose down
+
+Esto:
+- detiene los contenedores
+- libera el puerto 8080
+- NO borra datos ni archivos
+
+------------------------------------
+
+1.3. Cerrar el proyecto
+Luego de ejecutar docker compose down:
+- puedes cerrar Visual Studio Code
+- puedes apagar o reiniciar el equipo
+- el proyecto queda guardado sin problemas
+
+====================================
+2. CÓMO INICIAR EL PROYECTO NUEVAMENTE
+====================================
+
+2.1. Abrir Docker Desktop
+Antes de iniciar el proyecto:
+- abrir Docker Desktop
+- esperar a que indique “Docker is running”
+
+------------------------------------
+
+2.2. Abrir el proyecto
+- Abrir Visual Studio Code
+- Abrir la carpeta del proyecto Laravel
+
+------------------------------------
+
+2.3. Iniciar los contenedores
+En la terminal, desde la raíz del proyecto, ejecutar:
+
+    docker compose up -d
+
+Esto:
+- levanta PHP + servidor web
+- conecta SQLite automáticamente
+- no requiere migraciones nuevas
+
+------------------------------------
+
+2.4. Verificar que Laravel esté activo
+Abrir el navegador y entrar a:
+
+    http://localhost:8080/login
+
+
+====================================
+3. SI ALGO NO CARGA (SOLUCIÓN RÁPIDA)
+====================================
+
+Ejecutar:
+
+    docker compose exec app php artisan optimize:clear
+
+Y volver a recargar el navegador.
